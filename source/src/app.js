@@ -74,7 +74,7 @@ function fit(fr){
 /* ---------- form ---------- */
 const stp=(path,val,min=1)=>`<div class="stp"><button type="button" data-a="st" data-k="${path}" data-d="1">+</button><input data-n="${path}" inputmode="numeric" value="${esc(val)}"><button type="button" data-a="st" data-k="${path}" data-d="-1" data-min="${min}">−</button></div>`;
 function loadDest(d){O.destId=d.id;O.hero=0;O.title=dTitle(d,isEN());O.sub='';
- O.cities=d.cities.map(([k,n,via])=>{const c=mkCity(k,n);c.via=via||'air';return c});O.days=[];if(typeof dBestHero==='function')O.hero=dBestHero();const t=O.cities.reduce((a,c)=>a+c.n,0);
+ O.cities=d.cities.map(([k,n,via])=>{const c=mkCity(k,n);c.via=via||'air';return c});O.days=[];if(typeof dBestHero==='function')O.hero=dBestHero();O.heroAuto=true;const t=O.cities.reduce((a,c)=>a+c.n,0);
  if(!O.incl.length){const I=INCL(t);O.incl=[I[1],I[4],I[6],I[7]]}touch();form()}
 const dTitle=(d,en)=>{const t=en?d.en:d.ar,c=en?d.cen:d.car;return d.cities.length>1||t.length>22?c:t};
 /* switch an offer between Arabic and English, translating every built-in text */
@@ -100,7 +100,7 @@ async function addPhotos(ci,files){busy(true,'جاري تجهيز الصور…'
 
 /* ---------- events ---------- */
 const A={
- lang:e=>relang(e.dataset.v),hero:e=>{O.hero=+e.dataset.v;touch();form()},
+ lang:e=>relang(e.dataset.v),hero:e=>{O.hero=+e.dataset.v;O.heroAuto=false;touch();form()},
  inst:e=>{O.inst=e.dataset.v;if(!O.instN)O.instN=4;touch();form()},instn:e=>{O.instN=+e.dataset.v;touch();form()},
  out:e=>{O.out=e.dataset.v;touch();form()},theme:e=>{O.theme=e.dataset.v;touch();form()},font:e=>{O.font=e.dataset.v;touch();form()},size:e=>{O.size=e.dataset.v;touch();form()},
  st:e=>{const [_,i,k]=e.dataset.k.split('.');const c=O.cities[+i];c[k]=Math.max(+(e.dataset.min||1),(+c[k]||0)+(+e.dataset.d));O.days=[];touch();form()},
