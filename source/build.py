@@ -3,7 +3,7 @@ B=pathlib.Path(__file__).parent; S=B/'src'; NM='/home/claude/build/node_modules'
 r=lambda p: open(p,encoding='utf-8').read()
 b64=lambda p: base64.b64encode(open(p,'rb').read()).decode()
 fonts=''
-for w in (500,700,800,900):
+for w in (400,500,700,800,900):
     fonts+="@font-face{font-family:'Tajawal';font-weight:%d;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;}\n"%(w,b64(f'{NM}/@fontsource/tajawal/files/tajawal-arabic-{w}-normal.woff2'))
 def ff(fam,path,w,ur=''):
     return "@font-face{font-family:'%s';font-weight:%d;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2');%s}\n"%(fam,w,b64(path),ur)
@@ -16,6 +16,7 @@ for w in (500,700,800): fonts+=ff('Changa',f'{NM}/@fontsource/changa/files/chang
 for w in (400,600,800,900): fonts+=ff('Alexandria',f'{NM}/@fontsource/alexandria/files/alexandria-arabic-{w}-normal.woff2',w,AR)+ff('Alexandria',f'{NM}/@fontsource/alexandria/files/alexandria-latin-{w}-normal.woff2',w)
 for w in (400,600,700): fonts+=ff('Readex Pro',f'{NM}/@fontsource/readex-pro/files/readex-pro-arabic-{w}-normal.woff2',w,AR)+ff('Readex Pro',f'{NM}/@fontsource/readex-pro/files/readex-pro-latin-{w}-normal.woff2',w)
 for w in (500,700,900): fonts+=ff('Noto Kufi Arabic',f'{NM}/@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-{w}-normal.woff2',w,AR)
+for w in (600,700,800,900): fonts+=ff('Cairo',f'{NM}/@fontsource/cairo/files/cairo-arabic-{w}-normal.woff2',w,AR)
 for w in (700,900): fonts+=ff('Playfair Display',f'{NM}/@fontsource/playfair-display/files/playfair-display-latin-{w}-normal.woff2',w)
 for w in (400,500,600,700,800,900):
     fonts+="@font-face{font-family:'Outfit';font-weight:%d;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2');}\n"%(w,b64(f'{NM}/@fontsource/outfit/files/outfit-latin-{w}-normal.woff2'))

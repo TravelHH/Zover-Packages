@@ -1,12 +1,12 @@
 /* ================= Zover flyer themes ================= */
-.fr.k{--nv:#0E2A5E;--nv2:#0B2252;--yl:#FFC72C;--pk:#E3176E;--or:#F7941D;background:var(--nv);color:#fff;font-family:'Alexandria','Outfit',sans-serif;overflow:hidden}
+.fr.k{--nv:#0E2A5E;--nv2:#0B2252;--yl:#FFC72C;--pk:#E3176E;--or:#F7941D;background:var(--nv);color:#fff;--kd:'Cairo','Outfit',sans-serif;--kb:'Tajawal','Outfit',sans-serif;font-family:var(--kb);overflow:hidden}
 .fr.k *{box-sizing:border-box}
 .fr.k figure{margin:0}
 .fr.k bdi{unicode-bidi:isolate}
 .k .k-hero{position:absolute;top:0;left:0;right:0;height:var(--kh,68%);overflow:hidden}
 .k .k-hero img.ph{filter:saturate(1.2) contrast(1.06)}
 .k .k-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,42,94,0) 0%,rgba(14,42,94,0) calc(var(--kh,68%) - 40%),rgba(14,42,94,.55) calc(var(--kh,68%) - 22%),rgba(14,42,94,.92) calc(var(--kh,68%) - 6%),var(--nv) var(--kh,68%),var(--nv2) 100%)}
-.k .ttl{font-family:'Alexandria',sans-serif!important;font-weight:900!important;color:#fff;text-align:center;line-height:1.18!important;letter-spacing:0!important;text-shadow:0 8px 30px rgba(0,0,0,.35)!important;align-self:stretch;margin:0!important}
+.k .ttl{font-family:var(--kd)!important;font-weight:900!important;color:#fff;text-align:center;line-height:1.18!important;letter-spacing:0!important;text-shadow:0 8px 30px rgba(0,0,0,.35)!important;align-self:stretch;margin:0!important}
 /* logo integrated: white corner panel */
 .k .k-lp{position:absolute;top:0;left:0;width:400px;height:280px;background:#fff;border-bottom-right-radius:180px;display:flex;align-items:center;justify-content:center;padding:10px 70px 40px 26px;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .k .k-lp img{width:100%;height:100%;object-fit:contain}
@@ -163,8 +163,8 @@
 .s-sq.k4 .k-lg{height:150px}.s-sq.k4 .ttl{font-size:var(--ts,66px)}.s-sq.k4 .k-main{bottom:110px}.s-sq.k4 .k-wave{height:100px}.s-sq.k4 .k-ct{bottom:-80px}
 .s-st.k4 .k-main{top:90px;bottom:200px}.s-st.k4 .k-wave{height:200px}.s-st.k4 .k-ct{bottom:-150px}
 /* ---- slides / pdf skins ---- */
-.fr.kn{--bg:#0E2A5E;--fg:#fff;--mut:rgba(255,255,255,.75);--ac:#FFC72C;--ac2:#FFC72C;--hf:'Alexandria',sans-serif;--rad:28px;--ln:rgba(255,255,255,.2);--card:rgba(255,255,255,.1);--on:#0E2A5E}
-.fr.kw{--bg:#F2F5FB;--fg:#0E2A5E;--mut:#5d6b8a;--ac:#F7941D;--ac2:#0E2A5E;--hf:'Alexandria',sans-serif;--rad:24px;--ln:#d7dfee;--card:#fff;--on:#fff}
+.fr.kn{--bg:#0E2A5E;--fg:#fff;--mut:rgba(255,255,255,.75);--ac:#FFC72C;--ac2:#FFC72C;--hf:'Cairo',sans-serif;--rad:28px;--ln:rgba(255,255,255,.2);--card:rgba(255,255,255,.1);--on:#0E2A5E}
+.fr.kw{--bg:#F2F5FB;--fg:#0E2A5E;--mut:#5d6b8a;--ac:#F7941D;--ac2:#0E2A5E;--hf:'Cairo',sans-serif;--rad:24px;--ln:#d7dfee;--card:#fff;--on:#fff}
 .fr.kn .q-lgs{background:#fff;border-radius:14px;padding:6px 12px}
 .fr.kw .q-lgs{mix-blend-mode:multiply}
 .fr.kn .q-h,.fr.kw .q-h{font-weight:900}
@@ -206,7 +206,7 @@
 .k4 .k-op+.k-op{border-inline-start:2px solid rgba(255,255,255,.5)}
 .k4 .k-op span{font-size:calc(var(--f,1)*34px)!important;line-height:1.3}
 .k4 .k-op b{font-size:calc(var(--f,1)*96px)!important;display:flex;align-items:baseline;gap:8px}
-.k4 .k-op b small{font-family:'Alexandria';font-size:.32em;color:#fff;text-shadow:none}
+.k4 .k-op b small{font-family:var(--kb);font-size:.32em;color:#fff;text-shadow:none}
 .k4 .k-op .q-old{flex-basis:auto}
 .fr .q-inst{flex-basis:auto!important}
 .k3 .k-pol figcaption{white-space:normal;max-width:92%;text-align:center;font-size:22px;line-height:1.25;padding:5px 12px 4px}
@@ -242,3 +242,7 @@
 .s-sq.k .k-lp{width:560px;height:390px}
 .s-st.k .k-lp{width:740px;height:600px}
 .s-sq.k .k-lp img{width:300px}
+
+.k .k-nw{white-space:nowrap}
+.fr.k2 .k-cards b{font-size:calc(var(--f,1)*22px)}
+.k .k-ic b{font-size:calc(var(--f,1)*33px)}

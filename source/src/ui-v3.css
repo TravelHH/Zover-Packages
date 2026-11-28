@@ -1,6 +1,6 @@
 /* ================= UI v3 ================= */
 :root{--u-bg:#F4F3F8;--u-sf:#fff;--u-ink:#1D1640;--u-mu:#6E6890;--u-ln:#E7E4F0;--u-pr:#4B2D8E;--u-pr2:#EFEAFB;--u-ac:#F97A30;--u-ok:#1FA463;--u-r:16px}
-html,body{background:var(--u-bg)!important;color:var(--u-ink);font-family:'Alexandria','Tajawal',sans-serif}
+html,body{background:var(--u-bg)!important;color:var(--u-ink);font-family:'Tajawal','Outfit',sans-serif;font-size:16px}
 body{margin:0}
 .u-ab{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--u-ln)}
 .u-abi{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1600px;margin:0 auto}
@@ -9,14 +9,14 @@ body{margin:0}
 .u-at b{font-size:15px;font-weight:800;color:var(--u-pr)}
 .u-at span{font-size:13px;color:var(--u-mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u-aa{display:flex;gap:6px}
-.u-ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:38px;padding:0 12px;border:1px solid var(--u-ln);background:#fff;border-radius:12px;color:var(--u-ink);font:600 13px 'Alexandria',sans-serif;cursor:pointer}
+.u-ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:38px;padding:0 12px;border:1px solid var(--u-ln);background:#fff;border-radius:12px;color:var(--u-ink);font:600 13px 'Tajawal','Outfit',sans-serif;cursor:pointer}
 .u-ib svg{width:18px;height:18px}
 .u-ib:hover{border-color:var(--u-pr);color:var(--u-pr)}
 .u-ib.rd{color:#C0392B;padding:0;min-width:34px;height:34px}.u-ib.rd svg{width:15px;height:15px}
 .u-lay{display:grid;grid-template-columns:480px minmax(0,1fr);height:calc(100vh - 61px);max-width:1600px;margin:0 auto}
 .u-side{display:flex;flex-direction:column;min-height:0;background:var(--u-bg);border-inline-end:1px solid var(--u-ln)}
 .u-steps{display:flex;gap:4px;padding:12px 16px;background:var(--u-bg);border-bottom:1px solid var(--u-ln)}
-.u-steps button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--u-mu);font:700 14px 'Alexandria',sans-serif;cursor:pointer}
+.u-steps button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--u-mu);font:700 14px 'Tajawal','Outfit',sans-serif;cursor:pointer}
 .u-steps button svg{width:19px;height:19px}
 .u-steps button.on{background:#fff;color:var(--u-pr);box-shadow:0 2px 10px rgba(75,45,142,.12)}
 .u-steps .mo{display:none}
@@ -30,24 +30,24 @@ body{margin:0}
 .u-f:last-child{margin-bottom:0}
 .u-f>span{font-size:13px;font-weight:700;color:var(--u-mu)}
 .u-f em{font-style:normal;font-size:12px;color:var(--u-mu)}
-.u-in{width:100%;box-sizing:border-box;height:46px;border:1.5px solid var(--u-ln);border-radius:12px;padding:0 14px;font:500 15px 'Alexandria',sans-serif;color:var(--u-ink);background:#FBFAFE;outline:none;transition:border .15s}
+.u-in{width:100%;box-sizing:border-box;height:46px;border:1.5px solid var(--u-ln);border-radius:12px;padding:0 14px;font:500 15px 'Tajawal','Outfit',sans-serif;color:var(--u-ink);background:#FBFAFE;outline:none;transition:border .15s}
 .u-in:focus{border-color:var(--u-pr);background:#fff;box-shadow:0 0 0 4px rgba(75,45,142,.08)}
 .u-in.sm{height:40px;font-size:14px}
 .u-in.lg{height:54px;font-size:20px;font-weight:800}
 select.u-in{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E6890' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:left 12px center;padding-left:38px}
 .u-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .u-chips.sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -2px}
-.u-chips button{flex:none;height:34px;padding:0 14px;border:1.5px solid var(--u-ln);background:#fff;border-radius:99px;font:600 13px 'Alexandria',sans-serif;color:var(--u-ink);cursor:pointer;white-space:nowrap}
+.u-chips button{flex:none;height:34px;padding:0 14px;border:1.5px solid var(--u-ln);background:#fff;border-radius:99px;font:600 13px 'Tajawal','Outfit',sans-serif;color:var(--u-ink);cursor:pointer;white-space:nowrap}
 .u-chips button.on{background:var(--u-pr);border-color:var(--u-pr);color:#fff}
 .u-chips.xs{margin:8px 0 10px}.u-chips.xs button{height:30px;font-size:12px;padding:0 11px}
 .u-seg{display:flex;background:#F1EEF8;border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
 .u-seg:last-child{margin-bottom:0}
-.u-seg button{flex:1;height:38px;border:0;border-radius:9px;background:transparent;font:700 14px 'Alexandria',sans-serif;color:var(--u-mu);cursor:pointer;white-space:nowrap;padding:0 8px}
+.u-seg button{flex:1;height:38px;border:0;border-radius:9px;background:transparent;font:700 14px 'Tajawal','Outfit',sans-serif;color:var(--u-mu);cursor:pointer;white-space:nowrap;padding:0 8px}
 .u-seg button.on{background:#fff;color:var(--u-pr);box-shadow:0 1px 6px rgba(75,45,142,.15)}
 .u-seg.sm button{height:32px;font-size:12px}
 .u-search{position:relative}
 .u-search svg{position:absolute;top:13px;inset-inline-start:14px;width:20px;height:20px;color:var(--u-mu)}
-.u-search input{width:100%;box-sizing:border-box;height:46px;border:1.5px solid var(--u-ln);border-radius:12px;padding-inline-start:44px;padding-inline-end:14px;font:500 15px 'Alexandria',sans-serif;background:#FBFAFE;outline:none}
+.u-search input{width:100%;box-sizing:border-box;height:46px;border:1.5px solid var(--u-ln);border-radius:12px;padding-inline-start:44px;padding-inline-end:14px;font:500 15px 'Tajawal','Outfit',sans-serif;background:#FBFAFE;outline:none}
 .u-search input:focus{border-color:var(--u-pr);background:#fff}
 .u-dg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-height:470px;overflow-y:auto;padding:2px}
 .u-dc{position:relative;aspect-ratio:4/5;border:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#ddd;padding:0;display:flex;flex-direction:column;justify-content:flex-end;text-align:start;outline:3px solid transparent;outline-offset:-3px;transition:transform .15s}
@@ -83,7 +83,7 @@ select.u-in{appearance:none;-webkit-appearance:none;background-image:url("data:i
 .u-dt summary{font-size:13px;font-weight:700;color:var(--u-pr);cursor:pointer;padding:4px 0}
 .u-g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .u-it{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.u-it button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1.5px solid var(--u-ln);border-radius:14px;background:#fff;cursor:pointer;color:var(--u-mu);font:600 12px 'Alexandria',sans-serif;text-align:center;line-height:1.3;position:relative}
+.u-it button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1.5px solid var(--u-ln);border-radius:14px;background:#fff;cursor:pointer;color:var(--u-mu);font:600 12px 'Tajawal','Outfit',sans-serif;text-align:center;line-height:1.3;position:relative}
 .u-it button span{width:40px;height:40px;border-radius:50%;background:#F1EEF8;display:flex;align-items:center;justify-content:center;color:var(--u-mu)}
 .u-it button span svg{width:22px;height:22px}
 .u-it button b{font-weight:700}
@@ -92,7 +92,7 @@ select.u-in{appearance:none;-webkit-appearance:none;background-image:url("data:i
 .u-it button.on:after{content:'✓';position:absolute;top:6px;inset-inline-end:8px;font-weight:900;font-size:12px}
 .u-cust{margin-top:12px}
 .u-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.u-add{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:36px;padding:0 14px;border:1.5px dashed #C9C2DE;background:#fff;border-radius:10px;font:700 13px 'Alexandria',sans-serif;color:var(--u-pr);cursor:pointer}
+.u-add{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:36px;padding:0 14px;border:1.5px dashed #C9C2DE;background:#fff;border-radius:10px;font:700 13px 'Tajawal','Outfit',sans-serif;color:var(--u-pr);cursor:pointer}
 .u-add svg{width:16px;height:16px}
 .u-col summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
 .u-col summary::-webkit-details-marker{display:none}
@@ -107,27 +107,27 @@ select.u-in{appearance:none;-webkit-appearance:none;background-image:url("data:i
 .u-pr2{display:flex;gap:8px;align-items:center}
 .u-pr2 .u-seg{flex:1;margin:0}
 .u-in.old{width:120px;flex:none;text-align:center;font-family:'Outfit';text-decoration:line-through;text-decoration-color:#C9C2DE}
-.u-in.old:placeholder-shown{text-decoration:none;font-family:'Alexandria'}
+.u-in.old:placeholder-shown{text-decoration:none;font-family:'Tajawal'}
 .u-tg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.u-tc{display:flex;flex-direction:column;gap:4px;padding:8px;border:2px solid var(--u-ln);border-radius:16px;background:#fff;cursor:pointer;text-align:start;font-family:'Alexandria',sans-serif}
+.u-tc{display:flex;flex-direction:column;gap:4px;padding:8px;border:2px solid var(--u-ln);border-radius:16px;background:#fff;cursor:pointer;text-align:start;font-family:'Tajawal','Outfit',sans-serif}
 .u-tc.on{border-color:var(--u-ac);box-shadow:0 6px 18px rgba(249,122,48,.18)}
 .u-tm{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#E9E6F2;min-height:120px;pointer-events:none}
 .u-tm .fr{position:absolute;top:0;right:0}
 .u-tc b{font-size:15px;font-weight:800;margin-top:6px;color:var(--u-ink)}
 .u-tc small{font-size:12px;color:var(--u-mu);line-height:1.4}
 .u-sz{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.u-sz button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:112px;padding:10px 4px;border:1.5px solid var(--u-ln);border-radius:14px;background:#fff;cursor:pointer;font-family:'Alexandria',sans-serif}
+.u-sz button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:112px;padding:10px 4px;border:1.5px solid var(--u-ln);border-radius:14px;background:#fff;cursor:pointer;font-family:'Tajawal','Outfit',sans-serif}
 .u-sz i{display:block;height:46px;border:2px solid var(--u-mu);border-radius:4px;margin-bottom:6px}
 .u-sz b{font-size:13px;font-weight:800;color:var(--u-ink)}
 .u-sz small{font:700 11px 'Outfit';color:var(--u-mu)}
 .u-sz button.on{border-color:var(--u-pr);background:var(--u-pr2)}.u-sz button.on i{border-color:var(--u-pr);background:#fff}
-.u-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:0;border-radius:14px;background:var(--u-pr);color:#fff;font:800 15px 'Alexandria',sans-serif;cursor:pointer;margin-top:4px}
+.u-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:0;border-radius:14px;background:var(--u-pr);color:#fff;font:800 15px 'Tajawal','Outfit',sans-serif;cursor:pointer;margin-top:4px}
 .u-next svg{width:18px;height:18px}
 .u-stage{display:flex;flex-direction:column;min-height:0;min-width:0;background:radial-gradient(circle at 50% 30%,#fff 0,#ECEAF3 70%)}
 .u-sth{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
 .u-outs{margin:0;min-width:320px}
 .u-acts{display:flex;gap:8px}
-.u-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:12px;font:800 14px 'Alexandria',sans-serif;cursor:pointer;white-space:nowrap}
+.u-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:12px;font:800 14px 'Tajawal','Outfit',sans-serif;cursor:pointer;white-space:nowrap}
 .u-btn svg{width:18px;height:18px}
 .u-btn.pri{background:var(--u-ac);color:#fff;box-shadow:0 6px 16px rgba(249,122,48,.3)}
 .u-btn.sec{background:#fff;color:var(--u-ink);border:1.5px solid var(--u-ln)}

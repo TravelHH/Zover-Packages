@@ -1,3 +1,4 @@
+const kLab=t=>{t=String(t||'');const m=t.match(/^(.*\S)\s+([–-]\s*.+)$/);return m?`${esc(m[1])} <span class="k-nw">${esc(m[2])}</span>`:esc(t)};
 /* ============ "Zover Flyer" themes — modelled on the company's own designed flyers ============ */
 const KI={ /* inclusion icons, 24x24, filled */
  bag:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="3.6" r="2.1"/><path d="M7.6 6.6h2.9c.8 0 1.4.6 1.4 1.4v5.2l-1.6.9v7.2a1 1 0 0 1-2 0v-5.6h-.6v5.6a1 1 0 0 1-2 0V12.1l-1.2-.7V8c0-.8.6-1.4 1.4-1.4z"/><rect x="13.4" y="9.4" width="6.4" height="9.6" rx="1.4"/><path d="M15.2 9.4V7.8h2.8v1.6" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="14.6" cy="20.4" r=".9"/><circle cx="18.6" cy="20.4" r=".9"/></svg>',
@@ -37,7 +38,7 @@ const kCircles=max=>{const multi=O.cities.length>1,c0=O.cities[0]||{photos:[],sp
  const t=multi?O.cities.slice(0,max).map((c,i)=>({s:H.cityPh(c,i===0?1:0),a:c.ar,n:c.n})):kRest(c0).map(x=>({...x,n:0})).filter(x=>x.s).slice(0,max);
  return t.length?`<div class="k-cir n${t.length}">${t.map(x=>`<figure><div class="k-ph">${H.img(x.s,x.a)}</div>${x.a?`<figcaption>${x.n?`<i>${x.n}</i>`:''}${esc(x.a)}</figcaption>`:''}</figure>`).join('')}</div>`:''};
 const kPrice=()=>{const P=H.prices().slice(0,3);if(!P.length)return'';
- return`<div class="k-pb n${P.length}"><div class="k-pbi">${P.map(p=>`<div class="k-pr"><span class="k-pl">${esc(p.lab||L('السعر للشخص','Price per person'))}</span>${P2.old(p)}<div class="k-am"><b>${fmtAmt(p.amt)}</b><i>${esc(kCur(p.cur))}</i></div></div>`).join('')}</div>${P2.inst()}</div>`};
+ return`<div class="k-pb n${P.length}"><div class="k-pbi">${P.map(p=>`<div class="k-pr"><span class="k-pl">${kLab(p.lab||L('السعر للشخص','Price per person'))}</span>${P2.old(p)}<div class="k-am"><b>${fmtAmt(p.amt)}</b><i>${esc(kCur(p.cur))}</i></div></div>`).join('')}</div>${P2.inst()}</div>`};
 const kIcons=(inc,max)=>{const st=kStars(),L2=inc.slice(0,max);return L2.length?`<div class="k-ic n${L2.length}">${L2.map(x=>`<div><span class="k-ico">${KIC(x)}</span><b>${esc(KSHORT(x,st))}</b></div>`).join('')}</div>`:''};
 const kPills=inc=>{const a=[];const st=kStars();
  if(O.dates)a.push(`<div class="k-pw">${KI.cal}<span>${esc(O.dates)}</span></div>`);
@@ -85,7 +86,7 @@ const KBN={poster(sz,o={}){const inc=H.incl(),n=H.tot(),P=H.prices().slice(0,3);
   <span class="k-sp"></span>
   ${rows.map(([k,v])=>`<div class="k-row"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}
   ${o.cover?'':`<div class="k-chips">${inc.slice(0,{sq:4,pt:6,tall:6,st:8,a4:8}[sz]||6).map(x=>`<span>${KIC(x)}${esc(KSHORT(x,kStars()))}</span>`).join('')}</div>`}
-  ${P.length===1?P.map(p=>`<div class="k-obar">${P2.old(p)}<span>${esc(p.lab||L('سعر الفرد','Per person'))}:</span><b>${fmtAmt(p.amt)}</b><span>${esc(kCur(p.cur)==='ريال'?L('ريال سعودي','SAR'):kCur(p.cur))}</span></div>`).join(''):`<div class="k-obar k-om">${P.map(p=>`<div class="k-op"><span>${esc(p.lab||'')}</span>${P2.old(p)}<b>${fmtAmt(p.amt)}<small>${esc(kCur(p.cur))}</small></b></div>`).join('')}</div>`}
+  ${P.length===1?P.map(p=>`<div class="k-obar">${P2.old(p)}<span>${kLab(p.lab||L('سعر الفرد','Per person'))}:</span><b>${fmtAmt(p.amt)}</b><span>${esc(kCur(p.cur)==='ريال'?L('ريال سعودي','SAR'):kCur(p.cur))}</span></div>`).join(''):`<div class="k-obar k-om">${P.map(p=>`<div class="k-op"><span>${kLab(p.lab||'')}</span>${P2.old(p)}<b>${fmtAmt(p.amt)}<small>${esc(kCur(p.cur))}</small></b></div>`).join('')}</div>`}
   ${P2.inst()}</div>
  <div class="k-wave">${kContacts()}</div>`}}};
 
