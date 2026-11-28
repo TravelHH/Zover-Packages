@@ -9,9 +9,9 @@ const dSrc=()=>{const c0=O.cities[0]||{photos:[]};const own=c0.photos[kHI()]||''
  if(O.heroAuto===false||O.cities.length<2||dScore(own)>=.55)return own;
  let best=own,bs=dScore(own);O.cities.slice(1).forEach(c=>c.photos.forEach(p=>{const v=dScore(p);if(v>bs+.15&&v>=.7){bs=v;best=p}}));return best};
 /* geometry: place hero + cut-out with identical explicit boxes so they line up pixel-perfect */
-function dGeo(sz,zoom,src0){const [W,H]=sz==='a4'?[1080,1527]:(SIZES[sz]||SIZES.tall);const src=src0||dSrc(),m=dMeta(src);
- if(!m)return{W,H,src,m:null};
- const s=Math.max(W/m.w,H/m.h)*(zoom||1),dw=m.w*s,dh=m.h*s;let ox=(W-dw)/2,oy=(H-dh)/2;
+function dGeo(sz,zoom,src0,hb){const [W,H]=sz==='a4'?[1080,1527]:(SIZES[sz]||SIZES.tall);const src=src0||dSrc(),m=dMeta(src);
+ if(!m)return{W,H,src,m:null};const HB=Math.min(H,hb||H);
+ const s=Math.max(W/m.w,HB/m.h)*(zoom||1),dw=m.w*s,dh=m.h*s;let ox=(W-dw)/2,oy=(HB-dh)/2;
  if(m.bb){const cx=(m.bb[0]+m.bb[2])/2*dw;ox=Math.min(0,Math.max(W-dw,W*.5-cx));}
  const g={W,H,src,m,dw,dh,ox,oy};
  if(m.ok&&m.bb){g.top=m.bb[1]*dh+oy;g.lh=(m.bb[3]-m.bb[1])*dh;g.lx0=m.bb[0]*dw+ox;g.lx1=m.bb[2]*dw+ox}
@@ -48,8 +48,7 @@ const dBadge=()=>O.badge?`<div class="d-badge">${esc(O.badge)}</div>`:'';
 const dLogo=()=>`<div class="d-logo"><img src="${IMG.logo}"></div>`;
 
 /* ---- Depth · Poster ---- */
-const KDP={poster(sz,o={}){const inc=H.incl();const g=dGeo(sz);const W=g.W,Hh=g.H;
- const P={sq:{lo:.25,hi:.29,ts:.17,low:.5},pt:{lo:.25,hi:.36,ts:.2,low:.5},tall:{lo:.22,hi:.36,ts:.21,low:.54},st:{lo:.2,hi:.38,ts:.22,low:.56}}[sz]||{lo:.22,hi:.36,ts:.21,low:.54};
+const KDP={poster(sz,o={}){const inc=H.incl();const P0={sq:{lo:.25,hi:.29,ts:.17,low:.5},pt:{lo:.25,hi:.36,ts:.2,low:.5},tall:{lo:.22,hi:.36,ts:.21,low:.54},st:{lo:.2,hi:.38,ts:.22,low:.56}}[sz]||{lo:.22,hi:.36,ts:.21,low:.54};const P=P0;const g=dGeo(sz,1,null,(sz==='a4'?1527:SIZES[sz][1])*(P.low+.1));const W=g.W,Hh=g.H;
  const tl=(O.title||'').length,two=tl>(isEN()?11:13),ts=W*P.ts*(two?.62:tl>9?.82:1),TY=two?{y:Hh*P.lo+W*P.ts*.35,cut:false}:dTitleY(g,Hh*P.lo,Hh*P.hi,ts),ty=TY.y,hTop=ty-ts*(two?1.2:.62),kTop=hTop+ts*(two?2.45:1.28);const max={sq:4,pt:4,tall:6,st:6}[sz]||6;
  return{cls:'k kd d1',vars:dVars(g)+`--ts:${ts.toFixed(0)}px;--lowp:${(P.low*100).toFixed(0)}%;`,html:`${dHero(g)}<i class="d-shade"></i>
  <div class="d-head${two?' two':''}" style="top:${hTop.toFixed(0)}px"><div class="ttl" data-ft="${two?2:1}">${esc(O.title||'')}</div></div>
@@ -65,8 +64,8 @@ const KDL={poster(sz,o){const r=KDP.poster(sz,o);r.cls+=' dl';r.vars=r.vars.repl
 KDL.slides=function(sz){return P3.slides(this,sz)};KDL.pdf=function(){return P3.pdf(this)};THEMES.kdl=KDL;Object.assign(SKIN,{kdl:'kw'});
 
 /* ---- city slide: full photo, city name behind its landmark, sights as photo tiles ---- */
-function dCity(sz,i,n,c,ci){const src=c.photos[dBestHero(c)]||c.photos[0]||'',g=dGeo(sz,1,src),W=g.W,Hh=g.H,r=H.ranges()[ci]||[1,1];
- const P={sq:{lo:.2,hi:.28,ts:.16,low:.52},pt:{lo:.2,hi:.32,ts:.18,low:.55},tall:{lo:.18,hi:.34,ts:.2,low:.58},st:{lo:.18,hi:.36,ts:.21,low:.6},a4:{lo:.18,hi:.32,ts:.19,low:.56}}[sz]||{lo:.18,hi:.34,ts:.2,low:.58};
+function dCity(sz,i,n,c,ci){const src=c.photos[dBestHero(c)]||c.photos[0]||'',r=H.ranges()[ci]||[1,1];
+ const P={sq:{lo:.2,hi:.28,ts:.16,low:.52},pt:{lo:.2,hi:.32,ts:.18,low:.55},tall:{lo:.18,hi:.34,ts:.2,low:.58},st:{lo:.18,hi:.36,ts:.21,low:.6},a4:{lo:.18,hi:.32,ts:.19,low:.56}}[sz]||{lo:.18,hi:.34,ts:.2,low:.58};const g=dGeo(sz,1,src,(sz==='a4'?1527:SIZES[sz][1])*(P.low+.1)),W=g.W,Hh=g.H;
  const tl=(c.ar||'').length,ts=W*P.ts*(tl>12?.6:tl>8?.8:1),TY=tl>12?{y:Hh*P.lo,cut:false}:dTitleY(g,Hh*P.lo,Hh*P.hi,ts,c.ar||''),ty=TY.y,hTop=ty-ts*.62,kTop=hTop+ts*1.28;
  const rest=c.photos.map((p,k)=>({p,k})).filter(x=>x.p!==src).slice(0,3).map(x=>({p:x.p,a:x.k===0?c.ar:((c.spots||[])[x.k-1]||'')}));
  const sp=(c.spots||[]).filter(Boolean).slice(0,4);const multi=O.cities.length>1;
