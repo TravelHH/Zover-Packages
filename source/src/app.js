@@ -10,7 +10,7 @@ function busy(on,m){$('#busy').classList.toggle('on',!!on);if(m)$('#busyMsg').te
 
 const SIZES={sq:[1080,1080,'مربع 1:1'],pt:[1080,1350,'طولي 4:5'],tall:[1080,1620,'بوستر 2:3'],st:[1080,1920,'ستوري 9:16']};
 const OUTS=[['poster','','صورة واحدة'],['slides','','صور متعددة'],['pdf','','PDF']];
-const THEME_LIST=[['kcl','كلاسيك','صورة كاملة وكحلي – دواير للمدن',1],['ksp','سبلاش','عنوان ضخم وسعر جانبي',1],['klt','فاتح','كروت صور وقائمة مميزات',1],['kbn','بانر','شرائط وتفاصيل – للكروز والرحلات',1]];
+const THEME_LIST=[['kdp','عمق','اسم الوجهة ورا المَعلم – ألوان من الصورة',1],['kdl','عمق فاتح','نفس العمق بورقة بيضا تحت',1],['kcl','كلاسيك','صورة كاملة وكحلي – دواير للمدن',1],['ksp','سبلاش','عنوان ضخم وسعر جانبي',1],['klt','فاتح','كروت صور وقائمة مميزات',1],['kbn','بانر','شرائط وتفاصيل – للكروز والرحلات',1]];
 const isEN=()=>O&&O.lang==='en';
 const CURS_AR=['ر.س','€','$','£','د.إ'],CURS_EN=['SAR','€','$','£','AED'];
 const LABELS_AR=['السعر للشخصين','السعر للفرد','للفرد في غرفة مزدوجة','السعر للعائلة','فندق 4 نجوم','فندق 5 نجوم'],
@@ -26,7 +26,7 @@ const EXCL0=EXCL_AR;
 
 const libPhotos=k=>(LIB[k]||[]).map(f=>`img/${k}/${f}`);
 const mkCity=(k,n)=>{const c=CITIES[k]||{ar:k};return{id:uid(),key:k,ar:isEN()?(c.en||c.ar):c.ar,n:n||3,photos:libPhotos(k),spots:((isEN()?SPOTS_EN[k]:SPOTS[k])||['','','','']).slice()}};
-const newOffer=()=>({v:3,id:uid(),lang:'ar',theme:'kcl',font:'alexandria',size:'tall',out:'poster',destId:'',sub:'',title:'',cities:[],dates:'',badge:'',
+const newOffer=()=>({v:3,id:uid(),lang:'ar',theme:'kdp',font:'alexandria',size:'tall',out:'poster',destId:'',sub:'',title:'',cities:[],dates:'',badge:'',
  prices:[{amt:'',cur:'ر.س',lab:'السعر للشخصين',stars:''}],incl:[],excl:EXCL0.slice(),notes:'',showItin:true,days:[],updated:Date.now()});
 let O=newOffer();
 let C=Object.assign({phone:'',wa:'',web:'',cta:'احجز الآن'},JSON.parse(localStorage.getItem('zst_set')||'{}'));
@@ -74,7 +74,7 @@ function fit(fr){
 /* ---------- form ---------- */
 const stp=(path,val,min=1)=>`<div class="stp"><button type="button" data-a="st" data-k="${path}" data-d="1">+</button><input data-n="${path}" inputmode="numeric" value="${esc(val)}"><button type="button" data-a="st" data-k="${path}" data-d="-1" data-min="${min}">−</button></div>`;
 function loadDest(d){O.destId=d.id;O.hero=0;O.title=dTitle(d,isEN());O.sub='';
- O.cities=d.cities.map(([k,n,via])=>{const c=mkCity(k,n);c.via=via||'air';return c});O.days=[];const t=O.cities.reduce((a,c)=>a+c.n,0);
+ O.cities=d.cities.map(([k,n,via])=>{const c=mkCity(k,n);c.via=via||'air';return c});O.days=[];if(typeof dBestHero==='function')O.hero=dBestHero();const t=O.cities.reduce((a,c)=>a+c.n,0);
  if(!O.incl.length){const I=INCL(t);O.incl=[I[1],I[4],I[6],I[7]]}touch();form()}
 const dTitle=(d,en)=>{const t=en?d.en:d.ar,c=en?d.cen:d.car;return d.cities.length>1||t.length>22?c:t};
 /* switch an offer between Arabic and English, translating every built-in text */
