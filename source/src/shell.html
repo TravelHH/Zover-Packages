@@ -14,19 +14,19 @@
 <style>/*THEMECSS*/</style>
 </head>
 <body>
-<header class="hd"><div class="hin">
- <div class="lg"><img id="hLogo" alt="Zover"></div>
- <div class="tt">زوفر ستوديو – عروض الباكيدجات</div>
- <button class="ib" data-a="newo">＋<span class="lb">عرض جديد</span></button>
- <button class="ib" data-a="lib">📁<span class="lb">عروضي</span></button>
- <button class="ib" data-a="save">💾<span class="lb">حفظ</span></button>
-</div><div class="rbw"></div></header>
-<div class="lay">
- <div class="pvcol"><div class="outs" id="outs"></div><div id="pv"></div><div class="acts" id="acts"></div></div>
- <div id="form"></div>
+<header class="u-ab"><div class="u-abi">
+ <img class="u-logo" alt="Zover"><div class="u-at"><b>زوفر ستوديو</b><span id="ttl">عرض جديد</span></div>
+ <div class="u-aa"><button class="u-ib" data-a="newo" title="عرض جديد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>جديد</span></button>
+ <button class="u-ib" data-a="lib" title="عروضي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg><span>عروضي</span></button>
+ <button class="u-ib" data-a="save" title="حفظ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span>حفظ</span></button>
+ <button class="u-ib" data-a="set" title="بيانات التواصل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="8" cy="18" r="2" fill="#fff"/></svg><span>التواصل</span></button></div>
+</div></header>
+<div class="u-lay">
+ <aside class="u-side"><nav class="u-steps" id="steps"></nav><div class="u-form" id="form"></div></aside>
+ <main class="u-stage"><div class="u-sth"><div class="u-seg u-outs" id="outs"></div><div class="u-acts" id="acts"></div></div><div id="pv"></div></main>
 </div>
-<div class="mbar" id="mbar"></div>
-<div class="mdl" id="mLib"><div class="box"><div class="mh"><span>📁 عروضي المحفوظة</span><button class="btn gh sm" data-a="close">✕</button></div><div class="mb" id="libBody"></div></div></div>
+<div class="mdl" id="mLib"><div class="box"><div class="mh"><span>عروضي المحفوظة</span><button class="u-ib" data-a="close">✕</button></div><div class="mb" id="libBody"></div></div></div>
+<div class="mdl" id="mSet"><div class="box"><div class="mh"><span>بيانات التواصل</span><button class="u-ib" data-a="close">✕</button></div><div class="mb" id="setBody"></div></div></div>
 <div id="toast"></div>
 <div class="busy" id="busy"><div class="spin"></div><div id="busyMsg">جاري التجهيز…</div></div>
 <script>/*LIBS*/</script>

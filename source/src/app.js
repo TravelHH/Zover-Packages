@@ -9,7 +9,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 function busy(on,m){$('#busy').classList.toggle('on',!!on);if(m)$('#busyMsg').textContent=m}
 
 const SIZES={sq:[1080,1080,'مربع 1:1'],pt:[1080,1350,'طولي 4:5'],tall:[1080,1620,'بوستر 2:3'],st:[1080,1920,'ستوري 9:16']};
-const OUTS=[['poster','🖼️','صورة شاملة'],['slides','🎞️','مجموعة صور'],['pdf','📄','بروشور PDF']];
+const OUTS=[['poster','','صورة واحدة'],['slides','','صور متعددة'],['pdf','','PDF']];
 const THEME_LIST=[['kcl','كلاسيك','صورة كاملة وكحلي – دواير للمدن',1],['ksp','سبلاش','عنوان ضخم وسعر جانبي',1],['klt','فاتح','كروت صور وقائمة مميزات',1],['kbn','بانر','شرائط وتفاصيل – للكروز والرحلات',1]];
 const isEN=()=>O&&O.lang==='en';
 const CURS_AR=['ر.س','€','$','£','د.إ'],CURS_EN=['SAR','€','$','£','AED'];
@@ -71,58 +71,8 @@ function fit(fr){
   const t=el.querySelector('[data-ft]');if(t){let ts=parseFloat(t.style.fontSize||getComputedStyle(t).fontSize);g=0;while(g++<30&&ovf(el)&&ts>40){ts-=4;t.style.fontSize=ts+'px'}}});
  $$('[data-below]',fr).forEach(el=>{const ref=fr.querySelector(el.dataset.below);if(!ref)return;el.style.top='';el.style.height='';const fy=fr.getBoundingClientRect().top;const rb=(ref.getBoundingClientRect().bottom-fy)/sc+26,et=(el.getBoundingClientRect().top-fy)/sc;if(rb>et){const h=el.getBoundingClientRect().height/sc;el.style.top=rb+'px';el.style.height=Math.max(120,h-(rb-et))+'px'}});
  $$('[data-tmin]',fr).forEach(el=>{const t=el.querySelector('[data-ft]');if(!t)return;const top=()=>(el.getBoundingClientRect().top-fr.getBoundingClientRect().top)/sc;let ts=parseFloat(t.style.fontSize||getComputedStyle(t).fontSize),g=0;while(g++<30&&top()<+el.dataset.tmin&&ts>40){ts-=4;t.style.fontSize=ts+'px'}})}
-function scale(){const pv=$('#pv');const W=pv.clientWidth-4;const mob=innerWidth<=900;
- $$('.fw',pv).forEach(wr=>{const fr=wr.firstElementChild,w=+fr.style.width.replace('px',''),h=+fr.style.height.replace('px','');
-  let s=W/w;if(O.out==='poster'){const mh=mob?innerHeight*.6:innerHeight-210;s=Math.min(s,mh/h)}if(O.out==='slides'&&!mob)s=Math.min(s,(innerHeight-210)/h);
-  wr.style.width=w*s+'px';wr.style.height=h*s+'px';fr.style.transform=`scale(${s})`})}
-
 /* ---------- form ---------- */
 const stp=(path,val,min=1)=>`<div class="stp"><button type="button" data-a="st" data-k="${path}" data-d="1">+</button><input data-n="${path}" inputmode="numeric" value="${esc(val)}"><button type="button" data-a="st" data-k="${path}" data-d="-1" data-min="${min}">−</button></div>`;
-function form(){const n=O.cities.reduce((a,c)=>a+(+c.n||0),0)||6;
- $('#outs').innerHTML=OUTS.map(([k,ic,l])=>`<button class="${O.out===k?'on':''}" data-a="out" data-v="${k}">${ic} ${l}</button>`).join('');
- $('#acts').innerHTML=O.out==='poster'?`<button class="btn o" data-a="dl">⬇️ تحميل الصورة</button><button class="btn wa" data-a="share">📤 مشاركة</button>`:O.out==='slides'?`<button class="btn o" data-a="zip">⬇️ تحميل كل الصور</button><button class="btn wa" data-a="shareall">📤 مشاركة الكل</button>`:`<button class="btn o" data-a="pdf">⬇️ تحميل PDF</button><button class="btn wa" data-a="sharepdf">📤 مشاركة</button>`;
- $('#mbar').innerHTML=$('#acts').innerHTML+'<button class="btn gh" data-a="save">💾</button>';
- $('#form').innerHTML=`
- <div class="card"><h3>🌐 لغة العرض</h3><div class="seg lng"><button class="${!isEN()?'on':''}" data-a="lang" data-v="ar">العربية</button><button class="${isEN()?'on':''}" data-a="lang" data-v="en" style="font-family:Outfit">English</button></div></div>
- <div class="card"><h3>🎨 الثيم</h3><div class="ths">${THEME_LIST.map(([k,l,d,on])=>`<button class="th ${O.theme===k?'on':''} ${on?'':'soon'}" data-a="${on?'theme':''}" data-v="${k}"><span class="sw sw-${k}"></span><b>${l}</b><small>${d}</small></button>`).join('')}</div>
-  ${O.theme==='zover'?`<div class="seg">${[['alexandria','Alexandria'],['readex','Readex'],['kufi','كوفي'],['tajawal','Tajawal']].map(([k,l])=>`<button class="${(O.font||'alexandria')===k?'on':''}" data-a="font" data-v="${k}" style="font-family:${({alexandria:'Alexandria',readex:'Readex Pro',kufi:'Noto Kufi Arabic',tajawal:'Tajawal'})[k]}">${l}</button>`).join('')}</div>`:''}
-  ${O.out!=='pdf'?`<div class="seg">${Object.entries(SIZES).map(([k,v])=>`<button class="${O.size===k?'on':''}" data-a="size" data-v="${k}">${v[2]}</button>`).join('')}</div>`:''}</div>
- <div class="card"><h3>🌍 الوجهة</h3>
-  <label class="fl"><span>اختيار باكيدج جاهز</span><select class="in" id="qd"><option value="">— اختار من ${DESTS.length} وجهة —</option>${DESTS.map(d=>`<option value="${d.id}" ${O.destId===d.id?'selected':''}>${d.ar}</option>`).join('')}</select></label>
-  ${O.cities[0]&&O.cities[0].photos.length>1?`<div class="fl"><span>الصورة الرئيسية</span><div class="hpick">${O.cities[0].photos.map((p,i)=>`<button class="${(+O.hero||0)===i?'on':''}" data-a="hero" data-v="${i}"><img src="${p}" loading="lazy"></button>`).join('')}</div></div>`:''}
-  <label class="fl"><span>جملة تسويقية (اختياري)</span><input class="in" data-b="sub" value="${esc(O.sub)}" placeholder="مثال: شهر العسل / استمتع بتجربة لا تُنسى"></label>
-  <label class="fl"><span>اسم الباكيدج</span><input class="in" data-b="title" value="${esc(O.title)}" placeholder="مثال: إسطنبول وكبادوكيا"></label>
-  <div class="g2"><label class="fl"><span>المواعيد</span><input class="in" data-b="dates" value="${esc(O.dates)}" placeholder="من 1 إلى 30 ديسمبر"></label>
-  <label class="fl"><span>شارة العرض</span><input class="in" data-b="badge" value="${esc(O.badge)}" list="bdl" placeholder="اختياري"><datalist id="bdl">${BADGES_().map(b=>`<option value="${b}">`).join('')}</datalist></label></div></div>
- <div class="card"><h3>🏙️ المدن والصور <span class="cnt">${O.cities.length} مدينة • ${n} ${nW(n)}</span></h3>
-  ${O.cities.map((c,i)=>`<div class="cty"><div class="ch"><span class="no">${i+1}</span><input class="in nm" data-c="${i}.ar" value="${esc(c.ar)}"><div style="width:150px">${stp('c.'+i+'.n',c.n)}</div>
-   <button class="btn gh xs" data-a="cmv" data-i="${i}" data-d="-1" ${i?'':'disabled'}>▲</button><button class="btn rd xs" data-a="cdel" data-i="${i}">✕</button></div>
-   <div class="phs">${[0,1,2,3].map(k=>{const p=c.photos[k];return p?`<div class="ph"><img src="${p}"><button class="x" data-a="pdel" data-i="${i}" data-k="${k}">✕</button>${k?`<button class="m" data-a="pmain" data-i="${i}" data-k="${k}" title="اجعلها الرئيسية">☆</button>`:'<span class="m on">★ الرئيسية</span>'}</div>`:`<label class="ph add">＋ صورة<input type="file" accept="image/*" multiple hidden data-up="${i}"></label>`}).join('')}</div>
-   <div class="sps">${[0,1,2,3].map(k=>`<input class="in sm" data-s="${i}.${k}" value="${esc((c.spots||[])[k]||'')}" placeholder="معلم ${k+1}">`).join('')}</div>
-   ${!(LIB[c.key]||[]).length&&!c.photos.length?'<div class="hint">مفيش صور جاهزة للمدينة دي لسه – ارفع صورك</div>':''}</div>`).join('')||'<div class="empty">اختار باكيدج جاهز من فوق أو ضيف مدينة</div>'}
-  <select class="in" id="addc"><option value="">+ إضافة مدينة…</option>${Object.entries(CITIES).map(([k,c])=>`<option value="${k}">${c.ar}${(LIB[k]||[]).length?' 📸':''}</option>`).join('')}</select></div>
- <div class="card"><h3>💰 الأسعار<span class="sp"></span>${O.prices.length<3?'<button class="btn gh xs" data-a="padd">+ سعر</button>':''}</h3>
-  ${O.prices.map((p,i)=>`<div class="prow"><div class="top"><input class="in am" data-p="${i}.amt" inputmode="decimal" value="${esc(p.amt)}" placeholder="السعر"><select class="in" data-p="${i}.cur">${CURS_().map(c=>`<option ${p.cur===c?'selected':''}>${c}</option>`).join('')}</select><select class="in" data-p="${i}.stars"><option value="">بدون نجوم</option>${[3,4,5].map(s=>`<option value="${s}" ${+p.stars===s?'selected':''}>${s} ★</option>`).join('')}</select><button class="btn rd xs" data-a="prm" data-i="${i}">✕</button></div>
-  <div class="prow2"><input class="in" data-p="${i}.lab" value="${esc(p.lab)}" list="lbl" placeholder="السعر للشخصين"><input class="in old" data-p="${i}.old" inputmode="decimal" value="${esc(p.old||'')}" placeholder="قبل الخصم (اختياري)"></div></div>`).join('')}<datalist id="lbl">${LABELS_().map(b=>`<option value="${b}">`).join('')}</datalist>
-  <div class="opt"><b>💳 التقسيط (اختياري)</b><div class="seg sm">${[['','بدون'],['tamara','تمارا'],['tabby','تابي'],['both','تمارا وتابي']].map(([k,l])=>`<button class="${(O.inst||'')===k?'on':''}" data-a="inst" data-v="${k}">${l}</button>`).join('')}</div>
-  ${O.inst?`<div class="seg sm">${[3,4,6].map(m=>`<button class="${(+O.instN||4)===m?'on':''}" data-a="instn" data-v="${m}">${m} دفعات</button>`).join('')}</div>`:''}</div></div>
- <div class="card"><h3>✅ البرنامج يشمل</h3>
-  <div class="chips">${INCL(n).map(x=>`<button class="chip ${O.incl.includes(x)?'on':''}" data-a="ich" data-v="${esc(x)}">${O.incl.includes(x)?'✓':'+'} ${esc(x)}</button>`).join('')}</div>
-  ${O.incl.map((x,i)=>`<div class="irow"><input class="in" data-l="incl.${i}" value="${esc(x)}"><button class="btn rd xs" data-a="ldel" data-l="incl" data-i="${i}">✕</button></div>`).join('')}
-  <button class="btn gh xs" data-a="ladd" data-l="incl">+ سطر</button></div>
- ${O.out!=='poster'?`<div class="card"><h3>🗓️ البرنامج اليومي<span class="sp"></span>${O.out==='slides'?`<label class="tg"><input type="checkbox" data-a2="showItin" ${O.showItin?'checked':''}> صورة للبرنامج</label>`:''}</h3>
-  <div class="hint">بيتكتب لوحده من المدن – عدّل أي يوم</div>
-  ${(O.days.length?O.days:genDays()).map((d,i)=>`<div class="irow"><span class="dn">${i+1}</span><input class="in" data-d="${i}" value="${esc(d)}"></div>`).join('')}
-  ${O.days.length?'<button class="btn gh xs" data-a="dreset">↺ رجّع البرنامج التلقائي</button>':''}</div>`:''}
- ${O.out==='pdf'?`<div class="card"><h3>⛔ لا يشمل</h3>${O.excl.map((x,i)=>`<div class="irow"><input class="in" data-l="excl.${i}" value="${esc(x)}"><button class="btn rd xs" data-a="ldel" data-l="excl" data-i="${i}">✕</button></div>`).join('')}<button class="btn gh xs" data-a="ladd" data-l="excl">+ سطر</button>
-  <label class="fl" style="margin-top:10px"><span>ملاحظة إضافية في الشروط</span><input class="in" data-b="notes" value="${esc(O.notes)}"></label></div>`:''}
- <div class="card"><h3>☎️ التواصل <span class="cnt">بيتحفظ لكل العروض</span></h3>
-  <div class="g2"><label class="fl"><span>الهاتف</span><input class="in" dir="ltr" data-cs="phone" value="${esc(C.phone)}" placeholder="+966 …"></label><label class="fl"><span>واتساب</span><input class="in" dir="ltr" data-cs="wa" value="${esc(C.wa)}"></label></div>
-  <div class="g2"><label class="fl"><span>الموقع</span><input class="in" dir="ltr" data-cs="web" value="${esc(C.web)}" placeholder="www.zuvar.com.sa"></label><label class="fl"><span>زرار الحجز</span><input class="in" data-cs="cta" value="${esc(C.cta)}"></label></div></div>`;
- $('#qd').onchange=e=>{const d=DESTS.find(x=>x.id===e.target.value);if(!d)return;loadDest(d)};
- $('#addc').onchange=e=>{const k=e.target.value;if(!k)return;const c=mkCity(k,3);c.via='air';O.cities.push(c);O.days=[];touch();form()};
- $$('[data-up]').forEach(inp=>inp.onchange=()=>addPhotos(+inp.dataset.up,inp.files));
-}
 function loadDest(d){O.destId=d.id;O.hero=0;O.title=dTitle(d,isEN());O.sub='';
  O.cities=d.cities.map(([k,n,via])=>{const c=mkCity(k,n);c.via=via||'air';return c});O.days=[];const t=O.cities.reduce((a,c)=>a+c.n,0);
  if(!O.incl.length){const I=INCL(t);O.incl=[I[1],I[4],I[6],I[7]]}touch();form()}
@@ -222,6 +172,6 @@ async function saveOffer(){busy(true,'جاري الحفظ…');try{const F=await
 async function openLib(){const L=(await DB.get('offers')||[]).sort((a,b)=>b.updated-a.updated);
  $('#libBody').innerHTML=L.length?`<div class="ofs">${L.map(o=>`<div class="of"><img src="${o.thumb}"><b>${esc(o.title)}</b><div class="r"><button data-a="lo" data-id="${o.id}">فتح</button><button data-a="lc" data-id="${o.id}">نسخة</button><button class="d" data-a="ld" data-id="${o.id}">✕</button></div></div>`).join('')}</div>`:'<div class="empty">مفيش عروض محفوظة</div>';$('#mLib').classList.add('on')}
 
-async function boot(){$('#hLogo').src=IMG.logo;await DB.open();const d=await DB.get('draft');if(d&&d.v===3)O=Object.assign(newOffer(),d);
- form();renderFrames();document.fonts.ready.then(renderFrames);addEventListener('resize',()=>scale());
+async function boot(){$$('.u-logo').forEach(i=>i.src=IMG.logo);await DB.open();const d=await DB.get('draft');if(d&&d.v===3)O=Object.assign(newOffer(),d);
+ form();renderFrames();document.fonts.ready.then(renderFrames);
  if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}
